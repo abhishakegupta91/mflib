@@ -63,12 +63,22 @@ def _zip_or_xlsx(content: bytes, name: str) -> Iterator[Sheet]:
                 raise ParseError(f"{name} unpacks to more than 500 MB, so it was not opened.")
             members = archive.namelist()
             if "[Content_Types].xml" not in members:
-                books = [m for m in members if m.lower().endswith((".xls", ".xlsx", ".xlsm"))]
+                books = [
+                    m
+                    for m in members
+                    if m.lower().endswith((".xls", ".xlsx", ".xlsm"))
+                    and not m.rsplit("/", 1)[-1].startswith("._")  # what a Mac adds to a ZIP
+                ]
                 if not books:
                     raise ParseError(f"{name} is a ZIP without any Excel file.")
                 for member in books:
                     yield from sheets(archive.read(member), f"{name}/{member}")
                 return
+            if "xl/workbook.bin" in members:
+                raise ParseError(
+                    f"{name} is in the binary .xlsb format, which mflib does not read.",
+                    hint="Open it in Excel, save it as .xlsx and pass that to mflib.read_file().",
+                )
     except (zipfile.BadZipFile, NotImplementedError, RuntimeError) as error:
         raise ParseError(f"{name} is damaged or password-protected: {error}") from error
     yield from _xlsx(content, name)

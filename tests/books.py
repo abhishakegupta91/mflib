@@ -40,9 +40,10 @@ def xlsx(*sheets):
     return out.getvalue()
 
 
-def zipped(**files):
+def zipped(files):
+    """A ZIP of {name: content}."""
     out = io.BytesIO()
     with zipfile.ZipFile(out, "w") as archive:
         for name, content in files.items():
-            archive.writestr(name.replace("_", "."), content)
+            archive.writestr(name, content)
     return out.getvalue()

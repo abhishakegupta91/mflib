@@ -33,8 +33,9 @@ _GRAND_TOTAL = re.compile(r"^(grand total|net assets|total net assets)")
 _SUBTOTAL = re.compile(r"^(sub ?-?total|total)\b")
 _SCHEME_LABEL = re.compile(r"^scheme( name)?\s*:\s*(.*)$", re.I)
 _SCHEME_WORDS = re.compile(
-    r"\b(fund|etf|scheme|fof|plan|index|bees|fmp|fixed maturity|series)\b", re.I
+    r"\b(fund|etfs?|scheme|fofs?|plan|index|bees|fmp|fixed maturity|series)\b", re.I
 )
+_TWO_WORDS = re.compile(r"[A-Za-z]{3,}\W+[A-Za-z]{3,}")
 _NOT_A_SCHEME = re.compile(
     r"mutual fund\W*$|^\(|^an? open|company limited|portfolio (as|statement|disclosure|of)"
     r"|monthly portfolio|back to|registered|trustee|manager",
@@ -163,12 +164,16 @@ def _scheme(titles: Sequence[Row]) -> str:
         for i, cell in enumerate(cells):
             if m := _SCHEME_LABEL.match(cell):
                 return m[2] or (cells[i + 1] if i + 1 < len(cells) else "")
-    for row in titles:
-        for value in row:
-            name = re.split(r"\s*\(\s*an?\s+open", text(value), flags=re.I)[0].strip()
-            if _SCHEME_WORDS.search(name) and not _NOT_A_SCHEME.search(name):
-                return name
-    return ""
+    names = [
+        re.split(r"\s*\(\s*an?\s+open", text(value), flags=re.I)[0].strip()
+        for row in titles
+        for value in row
+    ]
+    names = [n for n in names if n and not _NOT_A_SCHEME.search(n)]
+    if name := next((n for n in names if _SCHEME_WORDS.search(n)), ""):
+        return name
+    # A few names have no telling word ("Franklin India TAXSHIELD"): take the first with two words.
+    return next((n for n in names if _TWO_WORDS.search(n) and not find_date(n)), "")
 
 
 def _holding(cells: dict[str, object], section: str | None, where: str) -> Holding:

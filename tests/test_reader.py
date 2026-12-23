@@ -6,6 +6,8 @@ from books import HDFC, HEADER, ICICI, RIL, sheet, xlsx, zipped
 from mflib._reader import read_bytes
 from mflib.exceptions import ParseError
 
+BINARY = zipped({"[Content_Types].xml": b"x", "xl/workbook.bin": b"x"})
+
 
 def read(*sheets):
     return read_bytes(xlsx(*sheets), "f.xlsx")
@@ -19,6 +21,18 @@ def test_a_plain_sheet_in_percent_whatever_the_file_uses(scale):
     assert [h.weight_pct for h in p.holdings] == pytest.approx([60, 30])
     assert p.holdings[0].section == "Equity & Equity related"
     assert p.warnings == ()
+
+
+@pytest.mark.parametrize(
+    "name", ["A India TAXSHIELD", "A Developed Market ETFs FOFs", "A Fund - 9% Bond 23 Dec 2021"]
+)
+def test_a_scheme_name_without_the_usual_words(name):
+    assert read(sheet(name))[0].scheme == name
+
+
+def test_a_macs_hidden_files_in_a_zip_are_skipped():
+    content = zipped({"a.xlsx": xlsx(sheet()), "__MACOSX/._a.xlsx": b"junk"})
+    assert len(read_bytes(content, "f.zip")) == 1
 
 
 def test_a_fixed_maturity_plan_has_a_name_too():
@@ -74,7 +88,9 @@ def test_doubts_are_reported_with_the_data():
 
 
 def test_a_zip_of_workbooks():
-    content = zipped(a_xlsx=xlsx(sheet("One Fund")), b_xlsx=xlsx(sheet("Two Fund")), c_txt=b"x")
+    content = zipped(
+        {"a.xlsx": xlsx(sheet("One Fund")), "b.xlsx": xlsx(sheet("Two Fund")), "c.txt": b"x"}
+    )
     assert [p.scheme for p in read_bytes(content, "f.zip")] == ["One Fund", "Two Fund"]
 
 
@@ -85,7 +101,8 @@ def test_a_zip_of_workbooks():
         (b"hello", "is not an Excel file"),
         (b"PK\x03\x04 damaged", "damaged"),
         (b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1 damaged", "could not be opened as .xls"),
-        (zipped(a_txt=b"x"), "without any Excel file"),
+        (zipped({"a.txt": b"x"}), "without any Excel file"),
+        (BINARY, r"binary .xlsb format.*save it as .xlsx"),
         (xlsx([("Risk-o-meter",)]), "no portfolio table"),
         (xlsx(sheet(scheme="")), "No scheme name"),
         (xlsx(sheet(day="month end")), "No portfolio date"),
