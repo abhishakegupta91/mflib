@@ -4,6 +4,8 @@ Format: [Keep a Changelog](https://keepachangelog.com). Versions: [semantic vers
 
 ## Unreleased
 
+## 0.1.0 - 2026-12-24
+
 ### Added
 
 - `get_portfolios` downloads a fund house's month-end portfolios. SBI is the first.

@@ -7,10 +7,10 @@ websites and gives you one table, whatever the fund house's file looks like.
 
 ## Install
 
-Not on PyPI yet. From a copy of this repository, with Python 3.10 or newer:
+With Python 3.10 or newer:
 
 ```bash
-pip install .
+pip install mflib
 ```
 
 ## Use
@@ -52,7 +52,7 @@ Look at `portfolio.warnings` too: it lists doubts, such as an ISIN whose check d
 
 ### Fund houses
 
-**[Usage for each fund house](docs/USAGE.md)**, with examples and what to download.
+**[Usage for each fund house](https://github.com/abhishakegupta91/mflib/blob/main/docs/USAGE.md)**, with examples and what to download.
 
 | Code | Fund house | Automatic |
 |---|---|---|
@@ -87,4 +87,4 @@ Every error is a `MflibError` and says which fund house, what went wrong and wha
 
 ## More
 
-[Usage](docs/USAGE.md) · [Design](docs/design.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [MIT licence](LICENSE)
+[Usage](https://github.com/abhishakegupta91/mflib/blob/main/docs/USAGE.md) · [Design](https://github.com/abhishakegupta91/mflib/blob/main/docs/design.md) · [Contributing](https://github.com/abhishakegupta91/mflib/blob/main/CONTRIBUTING.md) · [Changelog](https://github.com/abhishakegupta91/mflib/blob/main/CHANGELOG.md) · [MIT licence](https://github.com/abhishakegupta91/mflib/blob/main/LICENSE)
