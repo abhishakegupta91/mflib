@@ -99,6 +99,12 @@ Every error is a `MflibError` and says which fund house, what went wrong and wha
 - The data belongs to the fund houses. Check their terms of use before you republish it.
 - Not affiliated with AMFI, SEBI or any fund house. Not investment advice.
 
+## Author
+
+Built by Abhishake Gupta. Questions, ideas and feedback are welcome on
+[LinkedIn](https://www.linkedin.com/in/abhishake-gupta/) or as a
+[GitHub issue](https://github.com/abhishakegupta91/mflib/issues).
+
 ## More
 
 [Usage](https://github.com/abhishakegupta91/mflib/blob/main/docs/USAGE.md) · [Design](https://github.com/abhishakegupta91/mflib/blob/main/docs/design.md) · [Contributing](https://github.com/abhishakegupta91/mflib/blob/main/CONTRIBUTING.md) · [Changelog](https://github.com/abhishakegupta91/mflib/blob/main/CHANGELOG.md) · [MIT licence](https://github.com/abhishakegupta91/mflib/blob/main/LICENSE)
