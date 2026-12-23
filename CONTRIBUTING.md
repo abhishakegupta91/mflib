@@ -15,7 +15,7 @@ python3 -m venv .venv
    - Return `[]` when the site works but has nothing for the month.
    - Raise `SourceChangedError` when the answer is not what you expect.
 3. Add it to `_ALL` in `amcs/__init__.py`.
-4. Test it with a made-up answer from the site (`tests/test_amcs.py`) and a made-up workbook (`tests/books.py`).
+4. Add the site's list, cut down, to `tests/listings.py`, with files that must not be picked; the shared tests do the rest.
    Never commit a fund house's real file.
 5. Run the live test, add a section to `docs/USAGE.md` (a test checks it), update the table in the README, and add a line to `CHANGELOG.md`.
 
@@ -30,6 +30,9 @@ python3 -m venv .venv
 
 [Semantic versioning](https://semver.org): fixes raise the last number, new features the middle one, and breaking changes
 the first. Before 1.0 a breaking change raises the middle number. The version is in `src/mflib/_version.py`, nowhere else.
+
+Every release has a version, a tag and a description. Open its changelog section with a sentence or two on what it brings; that
+section becomes the text of the GitHub release, and a test checks it is there.
 
 To release: set the version, move "Unreleased" in the changelog under it with the date, commit and push. Then push the tag:
 

@@ -20,6 +20,8 @@ import mflib
 
 portfolios = mflib.get_portfolios("SBI", "2026-11")  # one Portfolio per scheme
 table = mflib.to_frame(portfolios)  # a pandas DataFrame
+
+mflib.list_amcs()  # every fund house mflib knows
 ```
 
 Some fund houses' sites refuse automated requests. Download their file in a browser and read it the same way:
@@ -58,15 +60,17 @@ Look at `portfolio.warnings` too: it lists doubts, such as an ISIN whose check d
 
 | Code | Fund house | November 2026 | Months found |
 |---|---|---|---|
-| `SBI` | SBI | 117 schemes | January 2023 onwards |
 | `DSP` | DSP | 92 schemes | 2022 onwards |
 | `FRANKLIN` | Franklin Templeton | 41 schemes | 2022 onwards |
 | `MIRAE` | Mirae Asset | 101 schemes | 2022 onwards |
 | `MOTILAL` | Motilal Oswal | 97 schemes | 2022 onwards |
 | `PPFAS` | PPFAS (Parag Parikh) | 7 schemes | 2022 onwards |
 | `QUANT` | quant | 35 schemes | 2022 onwards |
+| `SBI` | SBI | 117 schemes | January 2023 onwards |
 | `UTI` | UTI | 89 schemes | 2022 onwards |
-<!-- more -->
+
+Every month in that range was found on the site, and up to six of them were read to check. Mirae Asset has a file for each
+scheme, so a month takes about two minutes; the others take seconds.
 
 **Manual download**, then `read_file`: `ABSL` Aditya Birla Sun Life, `AXIS` Axis, `HDFC` HDFC, `ICICI` ICICI Prudential,
 `KOTAK` Kotak, `NIPPON` Nippon India, `TATA` Tata. Reading is checked on real HDFC and Nippon files; the other five are

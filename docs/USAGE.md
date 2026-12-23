@@ -245,7 +245,5 @@ Not yet checked on a real file.
 
 ## Files from other fund houses
 
-These have no code yet. `read_file` has read their November 2026 files:
-
-| Fund house | File | Note |
-|---|---|---|
+Try `read_file` on any monthly portfolio. It needs a table with columns for name, ISIN, quantity, market value and percent of
+net assets, in any order. If it fails on one, please open an issue with the fund house, the month and the error message.

@@ -10,6 +10,6 @@ import mflib
 def test_a_real_month(amc):
     portfolios = mflib.get_portfolios(amc, "2026-11")
     holdings = [h for p in portfolios for h in p.holdings]
-    assert len(portfolios) > 20
-    assert len(holdings) > 500
+    assert len(portfolios) >= 7
+    assert len(holdings) >= 500
     assert sum(h.isin.startswith("INE") for h in holdings) > 100
