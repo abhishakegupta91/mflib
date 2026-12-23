@@ -6,6 +6,7 @@ from mflib._http import HttpClient
 from mflib._version import __version__
 from mflib.amcs import Amc, get_amc, list_amcs
 from mflib.api import get_portfolios
+from mflib.compare import Comparison, compare
 from mflib.exceptions import (
     AccessDeniedError,
     FetchError,
@@ -24,6 +25,7 @@ from mflib.models import Holding, Portfolio, to_frame
 __all__ = [
     "AccessDeniedError",
     "Amc",
+    "Comparison",
     "FetchError",
     "Holding",
     "HttpClient",
@@ -37,6 +39,7 @@ __all__ = [
     "SourceChangedError",
     "UnknownFundHouseError",
     "__version__",
+    "compare",
     "get_amc",
     "get_portfolios",
     "list_amcs",
