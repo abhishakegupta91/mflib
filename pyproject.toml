@@ -1,0 +1,59 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mflib"
+description = "Indian mutual fund portfolio holdings, read from the fund houses' own monthly disclosures"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+dynamic = ["version"]
+keywords = ["mutual funds", "india", "amfi", "portfolio", "holdings", "isin"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Financial and Insurance Industry",
+  "Programming Language :: Python :: 3",
+  "Topic :: Office/Business :: Financial :: Investment",
+  "Typing :: Typed",
+]
+dependencies = [
+  "openpyxl>=3.1",
+  "pandas>=2.0",
+  "requests>=2.31",
+  "xlrd>=2.0.1",
+]
+
+[project.optional-dependencies]
+dev = ["build", "mypy", "pandas-stubs", "pytest", "pytest-cov", "ruff", "types-openpyxl", "types-requests"]
+
+[tool.hatch.version]
+path = "src/mflib/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mflib"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+markers = ["live: talks to a real website; run with -m live"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "N", "D", "S", "SIM", "RUF"]
+ignore = ["D105", "D107", "D203", "D213"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["D", "S"]
+
+[tool.mypy]
+strict = true
+packages = ["mflib"]
+
+[[tool.mypy.overrides]]
+module = ["xlrd.*"]
+ignore_missing_imports = true
