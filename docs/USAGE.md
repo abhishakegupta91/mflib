@@ -1,7 +1,7 @@
 # Usage
 
 - [Common to every fund house](#common-to-every-fund-house)
-- Automatic: [DSP](#dsp) · [FRANKLIN](#franklin) · [SBI](#sbi)
+- Automatic: [DSP](#dsp) · [FRANKLIN](#franklin) · [MIRAE](#mirae) · [SBI](#sbi)
 - Manual download: [ABSL](#absl) · [AXIS](#axis) · [HDFC](#hdfc) · [ICICI](#icici) · [KOTAK](#kotak) · [NIPPON](#nippon) · [TATA](#tata)
 - [Files from other fund houses](#files-from-other-fund-houses)
 
@@ -91,6 +91,17 @@ portfolios = mflib.get_portfolios("FRANKLIN", "2026-11")
 
 One workbook with every scheme. November 2026: 41 schemes, 1,646 holdings. Portfolios are often dated the last working day, so
 `as_of` for May 2026 is the 29th. Two old segregated Yes Bank portfolios carry a weight warning, because their value is zero.
+
+## MIRAE
+
+Mirae Asset Mutual Fund · automatic · [page](https://www.miraeassetmf.co.in/downloads/portfolio)
+
+```python
+portfolios = mflib.get_portfolios("MIRAE", "2026-11")
+```
+
+One workbook per scheme, so a month takes about two minutes: 101 files for November 2026 (5,840 holdings), a second apart.
+Save the result if you need it again.
 
 ## SBI
 
@@ -199,5 +210,4 @@ These have no code yet. `read_file` has read their November 2026 files:
 | [UTI](https://www.utimf.com/) | ZIP, 89 schemes | Pass the ZIP itself. Futures carry the share's ISIN |
 | [Motilal Oswal](https://www.motilaloswalmf.com/) | One workbook, 97 schemes | |
 | [quant](https://quantmutual.com/) | One workbook, 35 schemes | Futures carry the share's ISIN. Most schemes warn about `INCBLO...`, a repo placeholder |
-| [Mirae Asset](https://www.miraeassetmf.co.in/) | One workbook per scheme | One scheme checked |
 | [PPFAS](https://amc.ppfas.com/downloads/portfolio-disclosure/) | One workbook per scheme, or one for all | One scheme checked |

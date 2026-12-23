@@ -53,3 +53,26 @@ LISTINGS["FRANKLIN"] = (
     ),
     ["https://www.franklintempletonindia.com/download/en-in/nov.xls"],
 )
+
+LISTINGS["MIRAE"] = (
+    json.dumps(
+        {
+            "Data": [
+                {
+                    "Title": f"Portfolio Details as on {day} 2026 for Mirae Asset {name}",
+                    "URL": f"/docs/{file}.xlsx",
+                    "PublishDate": "/Date(1796860800000)/",
+                }
+                for day, name, file in (
+                    ("30th November", "A Fund", "a_nov"),
+                    ("30th November", "B Fund", "b_nov"),
+                    ("31st October", "A Fund", "a_oct"),
+                )
+            ]
+        }
+    ),
+    [
+        "https://www.miraeassetmf.co.in/docs/a_nov.xlsx",
+        "https://www.miraeassetmf.co.in/docs/b_nov.xlsx",
+    ],
+)
