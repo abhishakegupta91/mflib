@@ -12,6 +12,7 @@ from mflib.exceptions import SourceChangedError
 
 _SEARCH = "https://www.sbimf.com/ajaxcall/CMS/GetSchemePortfolioSheets"
 _LINK = re.compile(r'<a\s[^>]*?href="([^"]+)"[^>]*>(.*?)</a>', re.I | re.S)
+_ALL_SCHEMES = re.compile(r"all schemes? monthly", re.I)  # the site has used both
 
 
 class Sbi(Amc):
@@ -37,7 +38,7 @@ class Sbi(Amc):
         ).text
         for href, label in _LINK.findall(answer):
             day = find_date(label)
-            if "all schemes" in label.lower() and day and month.contains(day):
+            if _ALL_SCHEMES.match(label.strip()) and day and month.contains(day):
                 return [html.unescape(href)]
         if "no records found" in answer.lower():
             return []

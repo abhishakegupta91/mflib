@@ -36,6 +36,11 @@ def test_sbi_from_search_to_holdings():
     assert http.asked[1] == f"{BOOK}?a=1&b=2"
 
 
+def test_sbi_also_titles_it_all_scheme():
+    listing = ROWS.replace("All Schemes Monthly", "All Scheme Monthly")
+    assert mflib.get_portfolios("SBI", "2026-11", http=FakeHttp(listing, xlsx(sheet())))
+
+
 def test_a_month_that_is_not_published():
     with pytest.raises(mflib.PortfolioNotFoundError, match=r"\[SBI\] No monthly portfolio"):
         mflib.get_portfolios("SBI", "2009-01", http=FakeHttp("<td>No Records Found</td>"))
