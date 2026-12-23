@@ -12,7 +12,7 @@ import re
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from datetime import date, timedelta
-from typing import ClassVar
+from typing import ClassVar, final
 from urllib.parse import unquote, urlsplit
 
 from mflib._http import HttpClient
@@ -102,8 +102,12 @@ class Amc(ABC):
         ``SourceChangedError`` when its answer is not what this class was written for.
         """
 
+    @final
     def portfolios(self, month: Month, http: HttpClient) -> list[Portfolio]:
         """Download and read every scheme's portfolio for a month.
+
+        Final on purpose: a fund house only finds files, so all of them return the same thing.
+        It is all or nothing: if one file fails, the error is raised and no partial list returned.
 
         Raises:
             PortfolioNotFoundError: Nothing is published for the month.

@@ -30,7 +30,9 @@ class Holding:
         isin: The security's ISIN.
         name: The security's name as the fund house writes it.
         industry: Industry for shares, credit rating for debt, as printed.
-        quantity: Number of units held, not adjusted for later splits or bonuses.
+        quantity: For shares, the number held, not adjusted for later splits or bonuses. For
+            debt it is as printed, and fund houses differ: some count securities, others print
+            rupees of face value. Compare debt by market value instead.
         market_value_lakh: Market value in lakh rupees.
         weight_pct: Share of the scheme's net assets, in percent (4.39 means 4.39%). None where
             the fund house prints a symbol instead of a number, usually for tiny positions.
@@ -75,7 +77,12 @@ class Portfolio:
 
 
 def to_frame(portfolios: Iterable[Portfolio]) -> pd.DataFrame:
-    """Return the holdings of several portfolios as one table with the columns ``COLUMNS``."""
+    """Return the holdings of several portfolios as one table.
+
+    The columns are always ``COLUMNS``, in that order and with the same types, whichever fund
+    house the data came from and even when there are no holdings: ``as_of`` is a datetime, the
+    three amounts are floats (missing ones NaN) and ``is_derivative`` is a bool.
+    """
     rows = [
         (
             p.scheme,
@@ -92,4 +99,13 @@ def to_frame(portfolios: Iterable[Portfolio]) -> pd.DataFrame:
         for p in portfolios
         for h in p.holdings
     ]
-    return pd.DataFrame(rows, columns=list(COLUMNS))
+    table = pd.DataFrame(rows, columns=list(COLUMNS))
+    table["as_of"] = pd.to_datetime(table["as_of"])
+    return table.astype(
+        {
+            "quantity": "float64",
+            "market_value_lakh": "float64",
+            "weight_pct": "float64",
+            "is_derivative": "bool",
+        }
+    )
