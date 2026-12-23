@@ -63,6 +63,11 @@ class Month:
         following = date(self.year + self.month // 12, self.month % 12 + 1, 1)
         return following - timedelta(days=1)
 
+    def earlier(self, months: int) -> Month:
+        """Return the month a number of months before this one."""
+        years, month = divmod(self.year * 12 + self.month - 1 - months, 12)
+        return Month(years, month + 1)
+
     @property
     def name(self) -> str:
         """The month's English name, such as "November", whatever the computer's language."""

@@ -130,3 +130,27 @@ def test_months():
     assert Month.parse(date(2026, 11, 5)) == Month.parse("2026-11")
     assert Month(2025, 12).last_day == date(2025, 12, 31)
     assert Month(2024, 2).last_day == date(2024, 2, 29)
+
+
+@pytest.mark.parametrize(
+    ("months", "expected"),
+    [(3, "2026-08"), (6, "2026-05"), (10, "2026-01"), (11, "2025-12"), (12, "2025-11")],
+)
+def test_going_back_some_months(months, expected):
+    assert str(Month(2026, 11).earlier(months)) == expected
+
+
+def test_get_changes_downloads_the_earlier_month_first(monkeypatch):
+    asked = []
+
+    def portfolios(self, month, http):
+        asked.append(str(month))
+        held = mflib.Holding("INE040A01034", "HDFC Bank", quantity=100.0 * month.month)
+        return [mflib.Portfolio("A Fund", month.last_day, (held,))]
+
+    monkeypatch.setattr(mflib.Amc, "portfolios", portfolios)
+    changes = mflib.get_changes("SBI", "2026-11", months=6)
+    assert asked == ["2026-05", "2026-11"]
+    assert changes.table["quantity_change"].tolist() == [600.0]
+    with pytest.raises(mflib.InvalidInputError, match="1 or more"):
+        mflib.get_changes("SBI", "2026-11", months=0)

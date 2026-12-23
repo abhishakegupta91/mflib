@@ -1,12 +1,15 @@
-"""The main call: a fund house's holdings for a month."""
+"""The main calls: a fund house's holdings for a month, and what changed since."""
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from datetime import date
 
 from mflib._http import HttpClient
 from mflib.amcs import get_amc
 from mflib.amcs.base import Month
+from mflib.compare import Comparison, compare
+from mflib.exceptions import InvalidInputError
 from mflib.models import Portfolio
 
 
@@ -38,3 +41,42 @@ def get_portfolios(
     """
     house, wanted = get_amc(amc), Month.parse(month)
     return house.portfolios(wanted, http or HttpClient())
+
+
+def get_changes(
+    amc: str,
+    month: str | date,
+    *,
+    months: int = 3,
+    factors: Mapping[str, float] | None = None,
+    renamed: Mapping[str, str] | None = None,
+    http: HttpClient | None = None,
+) -> Comparison:
+    """Download two month-ends of a fund house and compare the shares its schemes held.
+
+    Both months are downloaded on every call. To try several ``factors``, download once with
+    :func:`get_portfolios` and call :func:`mflib.compare`.
+
+    Args:
+        amc: The fund house's code, such as "SBI".
+        month: The later month: "2026-11", or any date in it.
+        months: How many months to look back.
+        factors: Splits and bonuses, as in :func:`mflib.compare`.
+        renamed: Schemes you know were renamed, as in :func:`mflib.compare`.
+        http: A client with your own timeout, pause or session.
+
+    Returns:
+        What each scheme bought and sold, and what could not be compared.
+
+    Raises:
+        InvalidInputError: An argument is not usable.
+        MflibError: Either month could not be downloaded, as in :func:`get_portfolios`.
+
+    Example:
+        >>> changes = mflib.get_changes("SBI", "2026-11", months=6)  # doctest: +SKIP
+    """
+    if months < 1:
+        raise InvalidInputError("`months` must be 1 or more.")
+    house, wanted, client = get_amc(amc), Month.parse(month), http or HttpClient()
+    before = house.portfolios(wanted.earlier(months), client)
+    return compare(before, house.portfolios(wanted, client), factors=factors, renamed=renamed)

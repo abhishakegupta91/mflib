@@ -5,7 +5,7 @@ import logging
 from mflib._http import HttpClient
 from mflib._version import __version__
 from mflib.amcs import Amc, get_amc, list_amcs
-from mflib.api import get_portfolios
+from mflib.api import get_changes, get_portfolios
 from mflib.compare import Comparison, compare
 from mflib.exceptions import (
     AccessDeniedError,
@@ -41,6 +41,7 @@ __all__ = [
     "__version__",
     "compare",
     "get_amc",
+    "get_changes",
     "get_portfolios",
     "list_amcs",
     "read_file",

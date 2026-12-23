@@ -13,3 +13,10 @@ def test_a_real_month(amc):
     assert len(portfolios) >= 7
     assert len(holdings) >= 500
     assert sum(h.isin.startswith("INE") for h in holdings) > 100
+
+
+@pytest.mark.live
+def test_real_changes_over_six_months():
+    changes = mflib.get_changes("PPFAS", "2026-11", months=6)
+    assert set(changes.table["action"]) >= {"new", "increased", "reduced", "exited", "unchanged"}
+    assert not changes.only_before
