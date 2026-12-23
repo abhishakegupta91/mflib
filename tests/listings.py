@@ -93,3 +93,11 @@ LISTINGS["MOTILAL"] = (
     ),
     ["https://www.motilaloswalmf.com/dam/nov.xlsx"],
 )
+
+LISTINGS["PPFAS"] = (
+    """<a href="/d/2026/PPFAS_Monthly_Portfolio_Report_November_30_2026.xls?0912"
+    class="btn" download>Consolidated <i class="fa"> </i></a>
+    <a href="/d/2026/PPLF_PPFAS_Monthly_Portfolio_Report_November_30_2026.xlsx">PPLF</a>
+    <a href="/d/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls">Consolidated</a>""",
+    ["https://amc.ppfas.com/d/2026/PPFAS_Monthly_Portfolio_Report_November_30_2026.xls?0912"],
+)

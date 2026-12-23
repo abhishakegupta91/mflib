@@ -1,7 +1,7 @@
 # Usage
 
 - [Common to every fund house](#common-to-every-fund-house)
-- Automatic: [DSP](#dsp) · [FRANKLIN](#franklin) · [MIRAE](#mirae) · [MOTILAL](#motilal) · [SBI](#sbi)
+- Automatic: [DSP](#dsp) · [FRANKLIN](#franklin) · [MIRAE](#mirae) · [MOTILAL](#motilal) · [PPFAS](#ppfas) · [SBI](#sbi)
 - Manual download: [ABSL](#absl) · [AXIS](#axis) · [HDFC](#hdfc) · [ICICI](#icici) · [KOTAK](#kotak) · [NIPPON](#nippon) · [TATA](#tata)
 - [Files from other fund houses](#files-from-other-fund-houses)
 
@@ -113,6 +113,16 @@ portfolios = mflib.get_portfolios("MOTILAL", "2026-11")
 
 One workbook with every scheme. November 2026: 97 schemes, 6,471 holdings.
 
+## PPFAS
+
+PPFAS Mutual Fund · automatic · [page](https://amc.ppfas.com/downloads/portfolio-disclosure/)
+
+```python
+portfolios = mflib.get_portfolios("PPFAS", "2026-11")
+```
+
+One consolidated workbook. November 2026: 7 schemes, 518 holdings. Foreign shares are included, with their own ISINs.
+
 ## SBI
 
 SBI Mutual Fund · automatic · [page](https://www.sbimf.com/portfolios)
@@ -219,4 +229,3 @@ These have no code yet. `read_file` has read their November 2026 files:
 |---|---|---|
 | [UTI](https://www.utimf.com/) | ZIP, 89 schemes | Pass the ZIP itself. Futures carry the share's ISIN |
 | [quant](https://quantmutual.com/) | One workbook, 35 schemes | Futures carry the share's ISIN. Most schemes warn about `INCBLO...`, a repo placeholder |
-| [PPFAS](https://amc.ppfas.com/downloads/portfolio-disclosure/) | One workbook per scheme, or one for all | One scheme checked |

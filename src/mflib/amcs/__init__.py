@@ -8,6 +8,7 @@ from mflib.amcs.franklin import Franklin
 from mflib.amcs.manual import AdityaBirla, Axis, Hdfc, Icici, Kotak, Nippon, Tata
 from mflib.amcs.mirae import Mirae
 from mflib.amcs.motilal import Motilal
+from mflib.amcs.ppfas import Ppfas
 from mflib.amcs.sbi import Sbi
 from mflib.exceptions import UnknownFundHouseError
 
@@ -24,6 +25,7 @@ _ALL: tuple[type[Amc], ...] = (
     Mirae,
     Motilal,
     Nippon,
+    Ppfas,
     Sbi,
     Tata,
 )
