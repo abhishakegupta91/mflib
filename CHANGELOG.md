@@ -4,6 +4,17 @@ Format: [Keep a Changelog](https://keepachangelog.com). Versions: [semantic vers
 
 ## Unreleased
 
+## 0.3.0 - 2026-12-24
+
+What did each fund buy and sell? Two month-ends can now be compared, over 3 months, 6 months or any other period.
+
+### Added
+
+- `get_changes` downloads two month-ends and compares them; `compare` does it with portfolios you already have.
+- Every share is new, increased, reduced, exited or unchanged by the number of shares held, never by weight.
+- Likely splits and bonuses are marked "unclear" until you give the factor; a share whose ISIN changed stays one row.
+- Renamed schemes are matched through notes such as "(Formerly known as ...)"; the others are listed.
+
 ## 0.2.0 - 2026-12-24
 
 Seven more fund houses download automatically, eight in all, with about 580 schemes for November 2026. Months back to 2022
