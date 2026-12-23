@@ -4,7 +4,26 @@ Format: [Keep a Changelog](https://keepachangelog.com). Versions: [semantic vers
 
 ## Unreleased
 
+## 0.2.0 - 2026-12-24
+
+Seven more fund houses download automatically, eight in all, with about 580 schemes for November 2026. Months back to 2022
+(2023 for SBI) now work too.
+
+### Added
+
+- DSP, Franklin Templeton, Mirae Asset, Motilal Oswal, PPFAS, quant and UTI in `get_portfolios`.
+
+### Fixed
+
+- SBI: months titled "All Scheme Monthly Portfolio", such as September 2025, were reported as a changed site.
+- Two schemes in one sheet can no longer be merged when the second name is not recognised; it is now an error.
+- Scheme names without a word like "Fund", such as "Franklin India TAXSHIELD", are recognised.
+- Hidden files that a Mac adds to a ZIP are skipped.
+- A binary .xlsb file gets a message saying what to do.
+
 ## 0.1.0 - 2026-12-24
+
+The first release: SBI downloads automatically, and any monthly portfolio file can be read into one table.
 
 ### Added
 

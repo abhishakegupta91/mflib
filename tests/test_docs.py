@@ -25,3 +25,10 @@ def test_every_example_is_valid_python_and_uses_real_names():
         compile(code, "USAGE.md", "exec")
         for name in re.findall(r"mflib\.(\w+)", code):
             assert hasattr(mflib, name), name
+
+
+def test_this_version_is_described_in_the_changelog():
+    changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
+    section = changelog.split(f"\n## {mflib.__version__} - ")[1].split("\n## ")[0]
+    description = section.split("\n### ")[0].partition("\n")[2].strip()
+    assert len(description) > 40
