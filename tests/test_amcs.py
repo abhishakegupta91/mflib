@@ -1,0 +1,84 @@
+from datetime import date
+
+import pytest
+from books import sheet, xlsx
+
+import mflib
+from mflib.amcs.base import Month
+
+BOOK = "https://www.sbimf.com/docs/all-schemes.xlsx"
+ROWS = f"""
+<tr><td><a href="{BOOK}?a=1&amp;b=2" target="_blank">All Schemes Monthly Portfolio - as on
+30th November 2026</a></td></tr>
+<tr><td><a href="https://www.sbimf.com/docs/one.xlsx">SBI One Fund - NOVEMBER 2026</a></td></tr>"""
+
+
+class FakeHttp:
+    """Stands in for HttpClient: a search answer and a file."""
+
+    def __init__(self, listing="", content=b""):
+        self.listing, self.content, self.asked = listing, content, []
+
+    def post_json(self, url, body):
+        self.asked.append(body)
+        return type("R", (), {"text": self.listing})
+
+    def get(self, url):
+        self.asked.append(url)
+        return type("R", (), {"content": self.content})
+
+
+def test_sbi_from_search_to_holdings():
+    http = FakeHttp(ROWS, xlsx(sheet("SBI A Fund"), sheet("SBI B Fund")))
+    portfolios = mflib.get_portfolios("sbi", "2026-11", http=http)
+    assert [p.scheme for p in portfolios] == ["SBI A Fund", "SBI B Fund"]
+    assert http.asked[0]["PSMonth"] == "November"
+    assert http.asked[1] == f"{BOOK}?a=1&b=2"
+
+
+def test_a_month_that_is_not_published():
+    with pytest.raises(mflib.PortfolioNotFoundError, match=r"\[SBI\] No monthly portfolio"):
+        mflib.get_portfolios("SBI", "2009-01", http=FakeHttp("<td>No Records Found</td>"))
+
+
+def test_a_changed_site_is_not_mistaken_for_a_missing_month():
+    with pytest.raises(mflib.SourceChangedError):
+        mflib.get_portfolios("SBI", "2026-11", http=FakeHttp("<div>New site</div>"))
+
+
+def test_a_file_for_the_wrong_month_is_refused():
+    http = FakeHttp(ROWS, xlsx(sheet(day="October 31, 2026")))
+    with pytest.raises(mflib.SourceChangedError, match="dated 2026-10-31"):
+        mflib.get_portfolios("SBI", "2026-11", http=http)
+
+
+def test_reading_errors_name_the_fund_house():
+    with pytest.raises(mflib.ParseError, match=r"^\[SBI\] all-schemes.xlsx is a web page"):
+        mflib.get_portfolios("SBI", "2026-11", http=FakeHttp(ROWS, b"<html>"))
+
+
+@pytest.mark.parametrize(
+    "amc", [a for a in mflib.list_amcs() if not a.automatic], ids=lambda a: a.code
+)
+def test_a_manual_fund_house_says_where_to_go(amc):
+    with pytest.raises(mflib.ManualDownloadError) as caught:
+        mflib.get_portfolios(amc.code, "2026-11", http=FakeHttp())
+    assert amc.page in str(caught.value)
+    assert "read_file" in str(caught.value)
+
+
+def test_an_unknown_code_lists_the_known_ones():
+    with pytest.raises(mflib.UnknownFundHouseError, match=r"Known codes: .*SBI"):
+        mflib.get_amc("XYZ")
+
+
+@pytest.mark.parametrize("bad", ["Nov 2026", "2026-13", "2026-1", "", "2999-01"])
+def test_a_month_must_be_clear_and_over(bad):
+    with pytest.raises(mflib.InvalidInputError):
+        Month.parse(bad)
+
+
+def test_months():
+    assert Month.parse(date(2026, 11, 5)) == Month.parse("2026-11")
+    assert Month(2025, 12).last_day == date(2025, 12, 31)
+    assert Month(2024, 2).last_day == date(2024, 2, 29)
