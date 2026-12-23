@@ -1,7 +1,7 @@
 # Usage
 
 - [Common to every fund house](#common-to-every-fund-house)
-- Automatic: [DSP](#dsp) · [FRANKLIN](#franklin) · [MIRAE](#mirae) · [MOTILAL](#motilal) · [PPFAS](#ppfas) · [QUANT](#quant) · [SBI](#sbi)
+- Automatic: [DSP](#dsp) · [FRANKLIN](#franklin) · [MIRAE](#mirae) · [MOTILAL](#motilal) · [PPFAS](#ppfas) · [QUANT](#quant) · [SBI](#sbi) · [UTI](#uti)
 - Manual download: [ABSL](#absl) · [AXIS](#axis) · [HDFC](#hdfc) · [ICICI](#icici) · [KOTAK](#kotak) · [NIPPON](#nippon) · [TATA](#tata)
 - [Files from other fund houses](#files-from-other-fund-houses)
 
@@ -145,6 +145,17 @@ portfolios = mflib.get_portfolios("SBI", "2026-11")
 One workbook with every scheme. November 2026: 117 schemes, 5,745 holdings. Months from January 2023 work. Older
 files are in the binary .xlsb format: open them in Excel, save as .xlsx and use `read_file`.
 
+## UTI
+
+UTI Mutual Fund · automatic · [page](https://www.utimf.com/downloads/consolidate-all-portfolio-disclosure)
+
+```python
+portfolios = mflib.get_portfolios("UTI", "2026-11")
+```
+
+A ZIP whose exposure workbook has every scheme. November 2026: 89 schemes, 5,779 holdings. Futures carry the share's ISIN, so use
+`is_derivative`. The `quantity` of government bonds and money-market papers is rupees of face value.
+
 ## ABSL
 
 Aditya Birla Sun Life Mutual Fund · manual · [page](https://mutualfund.adityabirlacapital.com/forms-and-downloads/portfolio)
@@ -238,4 +249,3 @@ These have no code yet. `read_file` has read their November 2026 files:
 
 | Fund house | File | Note |
 |---|---|---|
-| [UTI](https://www.utimf.com/) | ZIP, 89 schemes | Pass the ZIP itself. Futures carry the share's ISIN |

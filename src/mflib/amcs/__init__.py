@@ -11,6 +11,7 @@ from mflib.amcs.motilal import Motilal
 from mflib.amcs.ppfas import Ppfas
 from mflib.amcs.quant import Quant
 from mflib.amcs.sbi import Sbi
+from mflib.amcs.uti import Uti
 from mflib.exceptions import UnknownFundHouseError
 
 __all__ = ["Amc", "ManualAmc", "Month", "get_amc", "list_amcs"]
@@ -30,6 +31,7 @@ _ALL: tuple[type[Amc], ...] = (
     Quant,
     Sbi,
     Tata,
+    Uti,
 )
 _BY_CODE = {amc.code: amc for amc in _ALL}
 

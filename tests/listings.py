@@ -111,3 +111,10 @@ LISTINGS["QUANT"] = (
     ),
     ["https://quantmutual.com/Admin/Nov_30112026.xlsx"],
 )
+
+LISTINGS["UTI"] = (
+    json.dumps(
+        {"rows": [{"name": "Consolidated Portfolio November 2026", "url": "https://x.test/n.zip"}]}
+    ),
+    ["https://x.test/n.zip"],
+)
