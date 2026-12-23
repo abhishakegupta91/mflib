@@ -13,7 +13,7 @@ from mflib.models import Portfolio
 def read_file(path: str | PathLike[str]) -> list[Portfolio]:
     """Read every scheme's portfolio from a file downloaded from a fund house.
 
-    Works for any fund house, including those mflib cannot download from.
+    Meant for the fund houses mflib cannot download from, but not limited to them.
 
     Args:
         path: An .xls or .xlsx monthly portfolio, or a ZIP of them.

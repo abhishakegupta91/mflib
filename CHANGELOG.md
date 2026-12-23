@@ -7,7 +7,7 @@ Format: [Keep a Changelog](https://keepachangelog.com). Versions: [semantic vers
 ### Added
 
 - `get_portfolios` downloads a fund house's month-end portfolios. SBI is the first.
-- `read_file` reads a downloaded .xls, .xlsx or ZIP from any fund house.
+- `read_file` reads a downloaded .xls, .xlsx or ZIP; checked on real files from ten fund houses.
 - `to_frame` turns portfolios into one pandas table.
 - `list_amcs` and `get_amc` name the fund houses, including seven that need a manual download.
 - Errors derived from `MflibError`, each saying what to do next.

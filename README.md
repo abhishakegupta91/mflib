@@ -18,8 +18,8 @@ pip install .
 ```python
 import mflib
 
-portfolios = mflib.get_portfolios("SBI", "2026-11")   # one Portfolio per scheme
-table = mflib.to_frame(portfolios)                    # a pandas DataFrame
+portfolios = mflib.get_portfolios("SBI", "2026-11")  # one Portfolio per scheme
+table = mflib.to_frame(portfolios)  # a pandas DataFrame
 ```
 
 Some fund houses' sites refuse automated requests. Download their file in a browser and read it the same way:
