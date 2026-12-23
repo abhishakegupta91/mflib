@@ -12,3 +12,10 @@ LISTINGS["SBI"] = (
     Portfolio - as on 30th November 2026</a>""",
     ["https://www.sbimf.com/docs/nov.xlsx?a=1&b=2"],
 )
+
+LISTINGS["DSP"] = (
+    """<a href="https://x.test/debt-30-nov-2026.xlsx">Fortnightly Portfolios as on November 30, 2026</a>
+    <a href="https://x.test/nov.zip"> Portfolio Details as on November 30, 2026</a>
+    <a href="https://x.test/oct.zip">Portfolio Details as on October 31, 2026</a>""",
+    ["https://x.test/nov.zip"],
+)

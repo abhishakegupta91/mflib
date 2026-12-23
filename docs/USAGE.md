@@ -1,7 +1,7 @@
 # Usage
 
 - [Common to every fund house](#common-to-every-fund-house)
-- Automatic: [SBI](#sbi)
+- Automatic: [DSP](#dsp) · [SBI](#sbi)
 - Manual download: [ABSL](#absl) · [AXIS](#axis) · [HDFC](#hdfc) · [ICICI](#icici) · [KOTAK](#kotak) · [NIPPON](#nippon) · [TATA](#tata)
 - [Files from other fund houses](#files-from-other-fund-houses)
 
@@ -70,6 +70,16 @@ mflib.get_portfolios("SBI", "2026-11", http=http)
 | Number of shares in `quantity` | `quantity` of **debt**: some count securities, others print rupees of face value |
 
 So match securities by ISIN, not by name, and compare debt by market value, not quantity.
+
+## DSP
+
+DSP Mutual Fund · automatic · [page](https://www.dspim.com/mandatory-disclosures/portfolio-disclosures)
+
+```python
+portfolios = mflib.get_portfolios("DSP", "2026-11")
+```
+
+A ZIP with an equity and a debt workbook. November 2026: 92 schemes, 4,469 holdings.
 
 ## SBI
 
@@ -175,7 +185,6 @@ These have no code yet. `read_file` has read their November 2026 files:
 
 | Fund house | File | Note |
 |---|---|---|
-| [DSP](https://www.dspim.com/mandatory-disclosures/portfolio-disclosures) | ZIP, 92 schemes | Pass the ZIP itself |
 | [UTI](https://www.utimf.com/) | ZIP, 89 schemes | Pass the ZIP itself. Futures carry the share's ISIN |
 | [Motilal Oswal](https://www.motilaloswalmf.com/) | One workbook, 97 schemes | |
 | [Franklin Templeton](https://www.franklintempletonindia.com/) | One workbook, 41 schemes | |
