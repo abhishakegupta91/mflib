@@ -1,5 +1,86 @@
 # mflib
 
-Indian mutual fund portfolio holdings, read from the fund houses' own monthly disclosures.
+What do Indian mutual funds hold? `mflib` reads the monthly portfolios that fund houses (AMCs) publish on their own
+websites and gives you one table, whatever the fund house's file looks like.
 
-Early development: nothing here is stable yet.
+> **Early development.** Only SBI downloads automatically so far, and names may change before version 1.0.
+
+## Install
+
+Not on PyPI yet. From a copy of this repository, with Python 3.10 or newer:
+
+```bash
+pip install .
+```
+
+## Use
+
+```python
+import mflib
+
+portfolios = mflib.get_portfolios("SBI", "2026-11")   # one Portfolio per scheme
+table = mflib.to_frame(portfolios)                    # a pandas DataFrame
+```
+
+Some fund houses' sites refuse automated requests. Download their file in a browser and read it the same way:
+
+```python
+portfolios = mflib.read_file("NIMF-MONTHLY-PORTFOLIO-30-Nov-26.xls")
+```
+
+`read_file` takes `.xls`, `.xlsx` or a ZIP of them.
+
+### The table
+
+| Column | Meaning |
+|---|---|
+| `scheme` | Scheme name as printed |
+| `as_of` | Date of the portfolio |
+| `isin`, `name` | The security |
+| `industry` | Industry for shares, credit rating for debt, as printed |
+| `quantity` | Units held, **not** adjusted for splits or bonuses |
+| `market_value_lakh` | Market value in ₹ lakh |
+| `weight_pct` | Percent of net assets: 4.39 means 4.39% |
+| `section` | The heading the line stands under |
+| `is_derivative` | True for futures and options. Some fund houses print them with the share's own ISIN, so leave them out when counting shares held |
+
+Lines without an ISIN, such as cash and most repo, are not included, so weights add up to a little under 100.
+
+Look at `portfolio.warnings` too: it lists doubts, such as an ISIN whose check digit is wrong.
+
+### Fund houses
+
+| Code | Fund house | Automatic |
+|---|---|---|
+| `SBI` | SBI | Yes |
+| `ABSL`, `AXIS`, `HDFC`, `ICICI`, `KOTAK`, `NIPPON`, `TATA` | Aditya Birla Sun Life, Axis, HDFC, ICICI Prudential, Kotak, Nippon India, Tata | No: use `read_file` |
+
+`read_file` has been checked on real files from DSP, Franklin Templeton, HDFC, Mirae, Motilal Oswal, Nippon, PPFAS, quant,
+SBI and UTI. Others may work.
+
+### Errors
+
+Every error is a `MflibError` and says which fund house, what went wrong and what to do next.
+
+| Error | Meaning | What to do |
+|---|---|---|
+| `InvalidInputError`, `UnknownFundHouseError` | The call is wrong | Fix the call |
+| `ManualDownloadError` | The site refuses automated requests | Download by hand, then `read_file` |
+| `PortfolioNotFoundError` | Not published for that month | Try later, or another month |
+| `NetworkError` | No answer, or a server error, after 3 attempts | Try later |
+| `AccessDeniedError` | The site refused this request | Download by hand; do not retry |
+| `SourceChangedError` | The site changed | Report it: mflib needs an update |
+| `ParseError` | The file is not a readable portfolio | Check it is the monthly portfolio |
+
+`NetworkError` and `AccessDeniedError` are both `FetchError`.
+
+## Good to know
+
+- These are month-end snapshots. Trades reversed within a month, and exact dates and prices, are not in them.
+- `mflib` says who it is, waits a second between requests to a site, and does not work around captchas or blocks.
+- The data belongs to the fund houses. Check their terms of use before you republish it.
+- Not affiliated with AMFI, SEBI or any fund house. Not investment advice.
+
+## More
+
+[Design](docs/design.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [MIT licence](LICENSE)
