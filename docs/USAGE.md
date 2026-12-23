@@ -1,7 +1,7 @@
 # Usage
 
 - [Common to every fund house](#common-to-every-fund-house)
-- Automatic: [DSP](#dsp) · [SBI](#sbi)
+- Automatic: [DSP](#dsp) · [FRANKLIN](#franklin) · [SBI](#sbi)
 - Manual download: [ABSL](#absl) · [AXIS](#axis) · [HDFC](#hdfc) · [ICICI](#icici) · [KOTAK](#kotak) · [NIPPON](#nippon) · [TATA](#tata)
 - [Files from other fund houses](#files-from-other-fund-houses)
 
@@ -80,6 +80,17 @@ portfolios = mflib.get_portfolios("DSP", "2026-11")
 ```
 
 A ZIP with an equity and a debt workbook. November 2026: 92 schemes, 4,469 holdings.
+
+## FRANKLIN
+
+Franklin Templeton Mutual Fund · automatic · [page](https://www.franklintempletonindia.com/reports)
+
+```python
+portfolios = mflib.get_portfolios("FRANKLIN", "2026-11")
+```
+
+One workbook with every scheme. November 2026: 41 schemes, 1,646 holdings. Portfolios are often dated the last working day, so
+`as_of` for May 2026 is the 29th. Two old segregated Yes Bank portfolios carry a weight warning, because their value is zero.
 
 ## SBI
 
@@ -187,7 +198,6 @@ These have no code yet. `read_file` has read their November 2026 files:
 |---|---|---|
 | [UTI](https://www.utimf.com/) | ZIP, 89 schemes | Pass the ZIP itself. Futures carry the share's ISIN |
 | [Motilal Oswal](https://www.motilaloswalmf.com/) | One workbook, 97 schemes | |
-| [Franklin Templeton](https://www.franklintempletonindia.com/) | One workbook, 41 schemes | |
 | [quant](https://quantmutual.com/) | One workbook, 35 schemes | Futures carry the share's ISIN. Most schemes warn about `INCBLO...`, a repo placeholder |
 | [Mirae Asset](https://www.miraeassetmf.co.in/) | One workbook per scheme | One scheme checked |
 | [PPFAS](https://amc.ppfas.com/downloads/portfolio-disclosure/) | One workbook per scheme, or one for all | One scheme checked |

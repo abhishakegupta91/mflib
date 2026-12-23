@@ -3,6 +3,8 @@
 ``LISTINGS`` maps a fund house's code to (the site's answer, the addresses for November 2026).
 """
 
+import json
+
 LISTINGS: dict[str, tuple[str, list[str]]] = {}
 
 LISTINGS["SBI"] = (
@@ -18,4 +20,36 @@ LISTINGS["DSP"] = (
     <a href="https://x.test/nov.zip"> Portfolio Details as on November 30, 2026</a>
     <a href="https://x.test/oct.zip">Portfolio Details as on October 31, 2026</a>""",
     ["https://x.test/nov.zip"],
+)
+
+LISTINGS["FRANKLIN"] = (
+    json.dumps(
+        {
+            "FirstDropDown": [
+                {
+                    "id": "MONTHLY-PORTFOLIO-DSCLR",
+                    "dataRecords": {
+                        "linkdata": [
+                            {
+                                "id": "MONTHLY-PORTFOLIO-DSCLR",
+                                "dctermsTitle": "ISIN as on 30 November 2026",
+                                "literatureHref": "/en-in/nov.xls",
+                            },
+                            {
+                                "id": "MONTHLY-PORTFOLIO-DSCLR",
+                                "dctermsTitle": "ISIN as on 30 October 2026",
+                                "literatureHref": "/en-in/oct.xls",
+                            },
+                            {
+                                "id": "FORTNIGHT-PORTFOLIO-DEBT-SCHEMES",
+                                "literatureHref": "/en-in/debt.xls",
+                                "dctermsTitle": "Fortnightly ISIN Report as on 30 November 2026",
+                            },
+                        ]
+                    },
+                }
+            ]
+        }
+    ),
+    ["https://www.franklintempletonindia.com/download/en-in/nov.xls"],
 )

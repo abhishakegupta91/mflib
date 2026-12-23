@@ -4,13 +4,25 @@ from __future__ import annotations
 
 from mflib.amcs.base import Amc, ManualAmc, Month
 from mflib.amcs.dsp import Dsp
+from mflib.amcs.franklin import Franklin
 from mflib.amcs.manual import AdityaBirla, Axis, Hdfc, Icici, Kotak, Nippon, Tata
 from mflib.amcs.sbi import Sbi
 from mflib.exceptions import UnknownFundHouseError
 
 __all__ = ["Amc", "ManualAmc", "Month", "get_amc", "list_amcs"]
 
-_ALL: tuple[type[Amc], ...] = (AdityaBirla, Axis, Dsp, Hdfc, Icici, Kotak, Nippon, Sbi, Tata)
+_ALL: tuple[type[Amc], ...] = (
+    AdityaBirla,
+    Axis,
+    Dsp,
+    Franklin,
+    Hdfc,
+    Icici,
+    Kotak,
+    Nippon,
+    Sbi,
+    Tata,
+)
 _BY_CODE = {amc.code: amc for amc in _ALL}
 
 
