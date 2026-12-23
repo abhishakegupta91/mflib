@@ -18,6 +18,7 @@ COLUMNS = (
     "market_value_lakh",
     "weight_pct",
     "section",
+    "is_derivative",
 )
 
 
@@ -34,6 +35,8 @@ class Holding:
         weight_pct: Share of the scheme's net assets, in percent (4.39 means 4.39%). None where
             the fund house prints a symbol instead of a number, usually for tiny positions.
         section: Heading the line stands under, such as "Equity & Equity related".
+        is_derivative: True for a future or option. Some fund houses print these with the ISIN
+            of the underlying share, so leave them out when counting shares held.
     """
 
     isin: str
@@ -43,6 +46,7 @@ class Holding:
     market_value_lakh: float | None = None
     weight_pct: float | None = None
     section: str | None = None
+    is_derivative: bool = False
 
 
 @dataclass(frozen=True, slots=True)
@@ -83,6 +87,7 @@ def to_frame(portfolios: Iterable[Portfolio]) -> pd.DataFrame:
             h.market_value_lakh,
             h.weight_pct,
             h.section,
+            h.is_derivative,
         )
         for p in portfolios
         for h in p.holdings
