@@ -64,6 +64,7 @@ Look at `portfolio.warnings` too: it lists doubts, such as an ISIN whose check d
 | `MIRAE` | Mirae Asset | 101 schemes | 2022 onwards |
 | `MOTILAL` | Motilal Oswal | 97 schemes | 2022 onwards |
 | `PPFAS` | PPFAS (Parag Parikh) | 7 schemes | 2022 onwards |
+| `QUANT` | quant | 35 schemes | 2022 onwards |
 <!-- more -->
 
 **Manual download**, then `read_file`: `ABSL` Aditya Birla Sun Life, `AXIS` Axis, `HDFC` HDFC, `ICICI` ICICI Prudential,

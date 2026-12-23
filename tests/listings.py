@@ -101,3 +101,13 @@ LISTINGS["PPFAS"] = (
     <a href="/d/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls">Consolidated</a>""",
     ["https://amc.ppfas.com/d/2026/PPFAS_Monthly_Portfolio_Report_November_30_2026.xls?0912"],
 )
+
+LISTINGS["QUANT"] = (
+    json.dumps(
+        {
+            "d": "<ul><li><a href='/Admin/Nov_30112026.xlsx' target='_blank'>November 2026</a></li>"
+            "<li><a href='/Admin/30102026.xlsx'>October 2026</a></li></ul>"
+        }
+    ),
+    ["https://quantmutual.com/Admin/Nov_30112026.xlsx"],
+)
