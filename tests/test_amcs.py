@@ -57,6 +57,14 @@ def test_reading_errors_name_the_fund_house():
         mflib.get_portfolios("SBI", "2026-11", http=FakeHttp(ROWS, b"<html>"))
 
 
+@pytest.mark.parametrize("amc", mflib.list_amcs(), ids=lambda a: a.code)
+def test_every_fund_house_keeps_the_same_contract(amc):
+    assert type(amc).portfolios is mflib.Amc.portfolios  # shared, so the output is the same
+    assert amc.code == amc.code.upper()
+    assert amc.name.endswith("Mutual Fund")
+    assert amc.page.startswith("https://")
+
+
 @pytest.mark.parametrize(
     "amc", [a for a in mflib.list_amcs() if not a.automatic], ids=lambda a: a.code
 )
