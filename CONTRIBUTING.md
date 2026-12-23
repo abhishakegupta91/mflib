@@ -31,4 +31,10 @@ python3 -m venv .venv
 [Semantic versioning](https://semver.org): fixes raise the last number, new features the middle one, and breaking changes
 the first. Before 1.0 a breaking change raises the middle number. The version is in `src/mflib/_version.py`, nowhere else.
 
-To release: set the version, move "Unreleased" in the changelog under it with the date, commit, and tag `vX.Y.Z`.
+To release: set the version, move "Unreleased" in the changelog under it with the date, commit and push. Then push the tag:
+
+```bash
+git tag vX.Y.Z && git push origin vX.Y.Z
+```
+
+The release workflow does the rest: tests, PyPI, GitHub release. A version on PyPI can never be replaced.

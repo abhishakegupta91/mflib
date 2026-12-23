@@ -26,7 +26,13 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["build", "mypy", "pandas-stubs", "pytest", "pytest-cov", "ruff", "types-openpyxl", "types-requests"]
+dev = ["build", "mypy", "pandas-stubs", "pytest", "pytest-cov", "ruff", "twine", "types-openpyxl", "types-requests"]
+
+[project.urls]
+Homepage = "https://github.com/abhishakegupta91/mflib"
+Usage = "https://github.com/abhishakegupta91/mflib/blob/main/docs/USAGE.md"
+Changelog = "https://github.com/abhishakegupta91/mflib/blob/main/CHANGELOG.md"
+Issues = "https://github.com/abhishakegupta91/mflib/issues"
 
 [tool.hatch.version]
 path = "src/mflib/_version.py"
