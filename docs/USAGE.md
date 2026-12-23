@@ -1,6 +1,7 @@
 # Usage
 
 - [Common to every fund house](#common-to-every-fund-house)
+- [What changed](#what-changed)
 - Automatic: [DSP](#dsp) · [FRANKLIN](#franklin) · [MIRAE](#mirae) · [MOTILAL](#motilal) · [PPFAS](#ppfas) · [QUANT](#quant) · [SBI](#sbi) · [UTI](#uti)
 - Manual download: [ABSL](#absl) · [AXIS](#axis) · [HDFC](#hdfc) · [ICICI](#icici) · [KOTAK](#kotak) · [NIPPON](#nippon) · [TATA](#tata)
 - [Files from other fund houses](#files-from-other-fund-houses)
@@ -70,6 +71,61 @@ mflib.get_portfolios("SBI", "2026-11", http=http)
 | Number of shares in `quantity` | `quantity` of **debt**: some count securities, others print rupees of face value |
 
 So match securities by ISIN, not by name, and compare debt by market value, not quantity.
+
+## What changed
+
+`get_changes` downloads two month-ends and compares them. `compare` does the same with portfolios you already have, from
+`get_portfolios` or `read_file`, so it also works for the manual fund houses.
+
+```python
+changes = mflib.get_changes("SBI", "2026-11", months=6)
+
+before = mflib.get_portfolios("SBI", "2026-05")
+after = mflib.get_portfolios("SBI", "2026-11")
+changes = mflib.compare(before, after)
+```
+
+`changes.table` has a row for each scheme and security: `scheme`, `isin`, `name`, `action`, `quantity_before`, `quantity_after`,
+`quantity_change`, `quantity_change_pct`, `weight_before`, `weight_after`, `value_before_lakh`, `value_after_lakh`.
+
+| `action` | Meaning |
+|---|---|
+| `new`, `exited` | Held on one date only |
+| `increased`, `reduced`, `unchanged` | By number of shares |
+| `unclear` | A split or bonus looks likely, or a quantity is missing. `quantity_change` is empty |
+
+**The stocks most schemes bought.**
+
+```python
+bought = changes.table[changes.table["action"].isin(["new", "increased"])]
+bought.groupby(["isin", "name"]).size().sort_values(ascending=False).head(10)
+```
+
+**Splits and bonuses.** They change the number of shares without a trade. `mflib` has no list of them, so it marks likely ones
+as unclear and names them in `needs_factor`. Give the shares held after for each share before, and compare again:
+
+```python
+changes.needs_factor  # ("INE342J01019", ...)
+changes = mflib.compare(before, after, factors={"INE342J01019": 6})  # a 5:1 bonus: 1 share became 6
+```
+
+Use 5 for a ₹10 share split into ₹2, 2 for a 1:1 bonus, and 1 if the price simply fell. A share that got a new ISIN in the
+split is still one row, and either ISIN works. Small bonuses can go unnoticed when every scheme also traded the share, so check a
+surprising increase.
+
+**Renamed schemes.** Names are matched through small spelling differences and notes such as "(Formerly known as ...)". The
+rest are listed, and you can say which belong together:
+
+```python
+changes.only_before, changes.only_after
+changes = mflib.compare(
+    before, after, renamed={"UTI Low Duration Fund": "UTI Ultra Short to Short Term Fund"}
+)
+```
+
+**What is compared.** Shares, REIT and InvIT units, fund units and foreign shares. Debt is left out because it matures, and
+derivatives because they are not holdings. An arbitrage fund's shares are hedged with futures, so its purchases are not a
+view on the stock.
 
 ## DSP
 

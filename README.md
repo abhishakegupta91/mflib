@@ -32,6 +32,20 @@ portfolios = mflib.read_file("NIMF-MONTHLY-PORTFOLIO-30-Nov-26.xls")
 
 `read_file` takes `.xls`, `.xlsx` or a ZIP of them.
 
+### What changed
+
+What did each scheme buy and sell over 3 or 6 months?
+
+```python
+changes = mflib.get_changes("PPFAS", "2026-11", months=6)
+changes.table.query(
+    "action == 'new'"
+)  # or "increased", "reduced", "exited", "unchanged", "unclear"
+```
+
+It compares **shares held**, not percentages, so a price move does not look like a trade. "unclear" means a split or bonus
+looks likely; [say what it was](https://github.com/abhishakegupta91/mflib/blob/main/docs/USAGE.md#what-changed) and it is settled.
+
 ### The table
 
 Columns and types are the same for every fund house. Write `table["isin"]`, since `table.isin` is a pandas method.
@@ -94,6 +108,7 @@ Every error is a `MflibError` and says which fund house, what went wrong and wha
 
 ## Good to know
 
+- Changes come from comparing month-ends, so "new" means held now and not then. A merger or demerger can look like that too.
 - These are month-end snapshots. Trades reversed within a month, and exact dates and prices, are not in them.
 - `mflib` says who it is, waits a second between requests to a site, and does not work around captchas or blocks.
 - The data belongs to the fund houses. Check their terms of use before you republish it.

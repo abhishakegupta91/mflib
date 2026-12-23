@@ -15,6 +15,7 @@ get_portfolios("SBI", "2026-11")            read_file("any.xlsx")
 | Module | Job |
 |---|---|
 | `api.py`, `files.py` | The two calls users make |
+| `compare.py` | What changed between two dates. Knows nothing about websites |
 | `amcs/base.py` | `Amc`: what every fund house shares. `Month`: a checked month |
 | `amcs/<name>.py` | One fund house: only how to find a month's files |
 | `amcs/_listing.py` | Reading lists of files: links, months in labels, JSON fields |
@@ -37,4 +38,5 @@ A name starting with `_` is private and may change at any time.
   recognisable name is an error.
 - **A missing month and a changed site are different errors.** Otherwise a broken fund house looks like an empty one.
 - **No database and no cache.** Applications decide where data is kept.
-- **Quantities are as published.** Splits and bonuses need another data source, so the caller adjusts for them.
+- **Quantities are as published.** Splits and bonuses need another data source, so the caller gives the factors. `compare` marks
+  likely ones "unclear" instead of reporting a trade that did not happen.
