@@ -72,6 +72,11 @@ def test_an_old_table_below_is_left_out_and_said_so():
     assert p.warnings == ("A second table dated 2020-03-06 was left out.",)
 
 
+def test_a_second_scheme_without_a_name_is_never_merged_into_the_first():
+    with pytest.raises(ParseError, match="No scheme name"):
+        read(sheet() + sheet(scheme=""))
+
+
 def test_rows_after_the_grand_total_are_not_holdings():
     (p,) = read([*sheet(), ("Defaulted bond", RIL, None, 1, 0, 0)])
     assert len(p.holdings) == 2

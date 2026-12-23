@@ -127,8 +127,8 @@ def _begin(label: str, titles: Sequence[Row], tables: list[_Table]) -> bool:
         if as_of and as_of != tables[0].as_of:
             tables[-1].warnings.append(f"A second table dated {as_of} was left out.")
             return False
-        if not scheme:
-            return True
+        if not scheme and not as_of:
+            return True  # no title at all: the same scheme goes on
         as_of = as_of or tables[0].as_of
     if not scheme:
         raise ParseError(f"No scheme name found above the table in {label}.")
