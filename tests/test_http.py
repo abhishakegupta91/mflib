@@ -4,6 +4,8 @@ import requests
 from mflib._http import USER_AGENT, HttpClient
 from mflib.exceptions import AccessDeniedError, FetchError, NetworkError
 
+BROKE_OFF = requests.exceptions.ChunkedEncodingError("IncompleteRead")
+
 
 class FakeSession:
     def __init__(self, *answers):
@@ -15,7 +17,9 @@ class FakeSession:
         if isinstance(answer, Exception):
             raise answer
         response = requests.Response()
-        response.status_code = answer
+        response.status_code, wait = answer if isinstance(answer, tuple) else (answer, None)
+        if wait:
+            response.headers["Retry-After"] = wait
         return response
 
 
@@ -31,19 +35,41 @@ def test_it_says_who_it_is():
 
 
 def test_a_passing_fault_is_retried():
-    http, session, _ = client(requests.Timeout(), 503, 200)
+    http, session, naps = client(BROKE_OFF, 503, 200)
     assert http.get("https://x.test/a").status_code == 200
     assert session.calls == 3
+    assert [n for n in naps if n > 1] == [2, 4]
+
+
+def test_the_wait_a_site_asks_for_is_respected():
+    http, _, naps = client((429, "30"), 200)
+    assert http.get("https://x.test/a").status_code == 200
+    assert naps[0] == 30
+
+
+@pytest.mark.parametrize("wait", ["3600", "Fri, 31 Dec 2100 00:00:00 GMT"])
+def test_a_long_wait_is_an_error_not_a_hang(wait):
+    http, session, naps = client((429, wait), 200)
+    with pytest.raises(NetworkError, match="Try again in"):
+        http.get("https://x.test/a")
+    assert (session.calls, naps) == (1, [])
+
+
+def test_a_bad_certificate_is_not_retried():
+    http, session, _ = client(requests.exceptions.SSLError("expired"), 200)
+    with pytest.raises(FetchError, match="certificate"):
+        http.get("https://x.test/a")
+    assert session.calls == 1
 
 
 def test_a_lasting_fault_is_a_network_error():
     http, _, _ = client(500, 500, 502)
-    with pytest.raises(NetworkError, match="server error 502") as caught:
+    with pytest.raises(NetworkError, match=r"HTTP 502\. Tried 3 times") as caught:
         http.get("https://x.test/a")
     assert caught.value.status_code == 502
 
 
-@pytest.mark.parametrize("status", [401, 403, 406, 429])
+@pytest.mark.parametrize("status", [401, 403, 406])
 def test_a_refusal_is_never_retried(status):
     http, session, _ = client(status, 200)
     with pytest.raises(AccessDeniedError, match="read_file"):

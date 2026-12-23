@@ -67,7 +67,7 @@ Every error is a `MflibError` and says which fund house, what went wrong and wha
 | `InvalidInputError`, `UnknownFundHouseError` | The call is wrong | Fix the call |
 | `ManualDownloadError` | The site refuses automated requests | Download by hand, then `read_file` |
 | `PortfolioNotFoundError` | Not published for that month | Try later, or another month |
-| `NetworkError` | No answer, or a server error, after 3 attempts | Try later |
+| `NetworkError` | A passing fault that lasted through 3 attempts | Try later |
 | `AccessDeniedError` | The site refused this request | Download by hand; do not retry |
 | `SourceChangedError` | The site changed | Report it: mflib needs an update |
 | `ParseError` | The file is not a readable portfolio | Check it is the monthly portfolio |

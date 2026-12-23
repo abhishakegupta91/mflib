@@ -5,6 +5,8 @@ from __future__ import annotations
 import logging
 import time
 from collections.abc import Callable, Mapping
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 from urllib.parse import urlsplit
 
 import requests
@@ -16,15 +18,29 @@ logger = logging.getLogger(__name__)
 
 # Says what we are. mflib never pretends to be a browser: a site that refuses this is respected.
 USER_AGENT = f"mflib/{__version__} (python-requests)"
-_REFUSED = {401, 403, 406, 429}
+_REFUSED = {401, 403, 406}
+_TOO_MANY = 429
+_LONGEST_WAIT = 60.0  # seconds; a site asking for more gets an error, not a silent hang
+# A download that breaks off half-way arrives as one of the last two.
+_PASSING = (
+    requests.ConnectionError,
+    requests.Timeout,
+    requests.exceptions.ChunkedEncodingError,
+    requests.exceptions.ContentDecodingError,
+)
 
 
 class HttpClient:
     """A small wrapper over a requests session.
 
+    Only faults that may pass are tried again: no answer, a download that broke off, a server
+    error (5xx) and "too many requests" (429). It waits 2, then 4 seconds, or as long as the site
+    asks in ``Retry-After``, up to a minute. A refusal, a missing page and a bad certificate are
+    never retried. Trying again is safe, since mflib only ever reads.
+
     Args:
         timeout: Seconds to wait for a connection, and for each part of an answer.
-        attempts: How often to try when the connection or the server fails.
+        attempts: How often to try in all, the first time included.
         pause: Least seconds between two requests to the same host.
         session: A session to use, for a proxy or custom certificates.
         sleep: Replaces ``time.sleep`` in tests.
@@ -52,7 +68,7 @@ class HttpClient:
 
         Raises:
             AccessDeniedError: The site refuses automated requests.
-            NetworkError: No answer, or a server error, on every attempt.
+            NetworkError: A passing fault on every attempt, or a site asking for a long wait.
             FetchError: Any other status that is not a success.
         """
         return self._send("GET", url, None)
@@ -62,27 +78,38 @@ class HttpClient:
         return self._send("POST", url, body)
 
     def _send(self, method: str, url: str, body: Mapping[str, object] | None) -> requests.Response:
-        problem = ""
-        status: int | None = None
-        for attempt in range(1, self._attempts + 1):
-            if attempt > 1:
-                self._sleep(2.0 ** (attempt - 1))
+        attempt = 1
+        while True:
             self._wait_turn(url)
+            status: int | None = None
+            wait = 2.0**attempt
             try:
                 response = self._session.request(method, url, json=body, timeout=self._timeout)
-            except (requests.ConnectionError, requests.Timeout) as error:
-                problem, status = f"No answer: {type(error).__name__}.", None
+            except requests.exceptions.SSLError as error:
+                raise FetchError(f"The site's certificate failed: {error}", url=url) from error
+            except _PASSING as error:
+                problem = f"The connection failed: {type(error).__name__}."
             except requests.RequestException as error:
                 raise FetchError(f"The request failed: {error}", url=url) from error
             else:
-                if response.status_code < 500:
-                    return _checked(response, url)
                 status = response.status_code
-                problem = f"The site answered with server error {status}."
+                if status != _TOO_MANY and status < 500:
+                    return _checked(response, url)
+                problem = f"The site answered with HTTP {status}."
+                wait = _retry_after(response) or wait
             logger.warning(
                 "%s %s, attempt %s of %s: %s", method, url, attempt, self._attempts, problem
             )
-        raise NetworkError(problem, url=url, status_code=status, hint="Try again later.")
+            if attempt >= self._attempts or wait > _LONGEST_WAIT:
+                hint = f"Try again in {wait:.0f} seconds." if wait > _LONGEST_WAIT else None
+                raise NetworkError(
+                    f"{problem} Tried {attempt} time{'s' if attempt > 1 else ''}.",
+                    url=url,
+                    status_code=status,
+                    hint=hint or "Try again later.",
+                )
+            self._sleep(wait)
+            attempt += 1
 
     def _wait_turn(self, url: str) -> None:
         host = urlsplit(url).netloc
@@ -91,6 +118,20 @@ class HttpClient:
             if wait > 0:
                 self._sleep(wait)
         self._last[host] = time.monotonic()
+
+
+def _retry_after(response: requests.Response) -> float | None:
+    """Return the seconds a site asks us to wait, given as a number or a date."""
+    value = response.headers.get("Retry-After", "").strip()
+    if value.isdigit():
+        return float(value)
+    try:
+        when = parsedate_to_datetime(value)
+    except ValueError:
+        return None
+    if when.tzinfo is None:
+        when = when.replace(tzinfo=timezone.utc)
+    return max(0.0, (when - datetime.now(timezone.utc)).total_seconds())
 
 
 def _checked(response: requests.Response, url: str) -> requests.Response:
