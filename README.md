@@ -62,6 +62,7 @@ Look at `portfolio.warnings` too: it lists doubts, such as an ISIN whose check d
 | `DSP` | DSP | 92 schemes | 2022 onwards |
 | `FRANKLIN` | Franklin Templeton | 41 schemes | 2022 onwards |
 | `MIRAE` | Mirae Asset | 101 schemes | 2022 onwards |
+| `MOTILAL` | Motilal Oswal | 97 schemes | 2022 onwards |
 <!-- more -->
 
 **Manual download**, then `read_file`: `ABSL` Aditya Birla Sun Life, `AXIS` Axis, `HDFC` HDFC, `ICICI` ICICI Prudential,

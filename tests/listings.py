@@ -76,3 +76,20 @@ LISTINGS["MIRAE"] = (
         "https://www.miraeassetmf.co.in/docs/b_nov.xlsx",
     ],
 )
+
+LISTINGS["MOTILAL"] = (
+    json.dumps(
+        {
+            "results": [
+                {
+                    "title": "fortnightly portfolio report 30th nov 2026",
+                    "path": "/dam/fortnight.xlsx",
+                },
+                {"title": "  scheme portfolio details - november 2026", "path": "/dam/nov.xlsx"},
+                {"title": "scheme portfolio details november 2026", "path": "/dam/older-copy.xlsx"},
+                {"title": "month end portfolio - november 2024", "path": "/dam/2024.xls"},
+            ]
+        }
+    ),
+    ["https://www.motilaloswalmf.com/dam/nov.xlsx"],
+)
