@@ -32,7 +32,9 @@ _REQUIRED = ("isin", "name", "quantity", "value", "weight")
 _GRAND_TOTAL = re.compile(r"^(grand total|net assets|total net assets)")
 _SUBTOTAL = re.compile(r"^(sub ?-?total|total)\b")
 _SCHEME_LABEL = re.compile(r"^scheme( name)?\s*:\s*(.*)$", re.I)
-_SCHEME_WORDS = re.compile(r"\b(fund|etf|scheme|fof|plan|index|bees)\b", re.I)
+_SCHEME_WORDS = re.compile(
+    r"\b(fund|etf|scheme|fof|plan|index|bees|fmp|fixed maturity|series)\b", re.I
+)
 _NOT_A_SCHEME = re.compile(
     r"mutual fund\W*$|^\(|^an? open|company limited|portfolio (as|statement|disclosure|of)"
     r"|monthly portfolio|back to|registered|trustee|manager",

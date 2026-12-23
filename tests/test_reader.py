@@ -21,6 +21,10 @@ def test_a_plain_sheet_in_percent_whatever_the_file_uses(scale):
     assert p.warnings == ()
 
 
+def test_a_fixed_maturity_plan_has_a_name_too():
+    assert read(sheet("A FMP Series - 270 - 1172 Days"))[0].scheme.startswith("A FMP")
+
+
 def test_columns_are_found_by_name_not_position():
     rows = [tuple(reversed(r)) if len(r) == 6 else r for r in sheet()]
     assert [h.isin for h in read(rows)[0].holdings] == [HDFC, ICICI]
