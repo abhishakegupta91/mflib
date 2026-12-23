@@ -17,7 +17,7 @@ python3 -m venv .venv
 3. Add it to `_ALL` in `amcs/__init__.py`.
 4. Test it with a made-up answer from the site (`tests/test_amcs.py`) and a made-up workbook (`tests/books.py`).
    Never commit a fund house's real file.
-5. Run the live test, update the table in the README, and add a line to `CHANGELOG.md`.
+5. Run the live test, add a section to `docs/USAGE.md` (a test checks it), update the table in the README, and add a line to `CHANGELOG.md`.
 
 ## Style
 

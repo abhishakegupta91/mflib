@@ -32,13 +32,15 @@ portfolios = mflib.read_file("NIMF-MONTHLY-PORTFOLIO-30-Nov-26.xls")
 
 ### The table
 
+Columns and types are the same for every fund house. Write `table["isin"]`, since `table.isin` is a pandas method.
+
 | Column | Meaning |
 |---|---|
 | `scheme` | Scheme name as printed |
 | `as_of` | Date of the portfolio |
 | `isin`, `name` | The security |
 | `industry` | Industry for shares, credit rating for debt, as printed |
-| `quantity` | Units held, **not** adjusted for splits or bonuses |
+| `quantity` | Shares held, **not** adjusted for splits or bonuses. For debt the unit differs by fund house: compare market value |
 | `market_value_lakh` | Market value in ₹ lakh |
 | `weight_pct` | Percent of net assets: 4.39 means 4.39% |
 | `section` | The heading the line stands under |
@@ -49,6 +51,8 @@ Lines without an ISIN, such as cash and most repo, are not included, so weights 
 Look at `portfolio.warnings` too: it lists doubts, such as an ISIN whose check digit is wrong.
 
 ### Fund houses
+
+**[Usage for each fund house](docs/USAGE.md)**, with examples and what to download.
 
 | Code | Fund house | Automatic |
 |---|---|---|
@@ -83,4 +87,4 @@ Every error is a `MflibError` and says which fund house, what went wrong and wha
 
 ## More
 
-[Design](docs/design.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [MIT licence](LICENSE)
+[Usage](docs/USAGE.md) · [Design](docs/design.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [MIT licence](LICENSE)
