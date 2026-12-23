@@ -3,7 +3,7 @@
 What do Indian mutual funds hold? `mflib` reads the monthly portfolios that fund houses (AMCs) publish on their own
 websites and gives you one table, whatever the fund house's file looks like.
 
-> **Early development.** Only SBI downloads automatically so far, and names may change before version 1.0.
+> **Early development.** Names may change before version 1.0.
 
 ## Install
 
@@ -54,13 +54,16 @@ Look at `portfolio.warnings` too: it lists doubts, such as an ISIN whose check d
 
 **[Usage for each fund house](https://github.com/abhishakegupta91/mflib/blob/main/docs/USAGE.md)**, with examples and what to download.
 
-| Code | Fund house | Automatic |
-|---|---|---|
-| `SBI` | SBI | Yes |
-| `ABSL`, `AXIS`, `HDFC`, `ICICI`, `KOTAK`, `NIPPON`, `TATA` | Aditya Birla Sun Life, Axis, HDFC, ICICI Prudential, Kotak, Nippon India, Tata | No: use `read_file` |
+**Automatic**, with `get_portfolios`:
 
-`read_file` has been checked on real files from DSP, Franklin Templeton, HDFC, Mirae, Motilal Oswal, Nippon, PPFAS, quant,
-SBI and UTI. Others may work.
+| Code | Fund house | November 2026 | Months found |
+|---|---|---|---|
+| `SBI` | SBI | 117 schemes | January 2023 onwards |
+<!-- more -->
+
+**Manual download**, then `read_file`: `ABSL` Aditya Birla Sun Life, `AXIS` Axis, `HDFC` HDFC, `ICICI` ICICI Prudential,
+`KOTAK` Kotak, `NIPPON` Nippon India, `TATA` Tata. Reading is checked on real HDFC and Nippon files; the other five are
+not checked yet.
 
 ### Errors
 

@@ -2,8 +2,10 @@ from datetime import date
 
 import pytest
 from books import sheet, xlsx
+from listings import LISTINGS
 
 import mflib
+from mflib.amcs._listing import month_in
 from mflib.amcs.base import Month
 
 BOOK = "https://www.sbimf.com/docs/all-schemes.xlsx"
@@ -25,7 +27,40 @@ class FakeHttp:
 
     def get(self, url):
         self.asked.append(url)
-        return type("R", (), {"content": self.content})
+        return type("R", (), {"text": self.listing, "content": self.content})
+
+
+AUTOMATIC = [a.code for a in mflib.list_amcs() if a.automatic]
+
+
+@pytest.mark.parametrize("code", AUTOMATIC)
+def test_only_the_months_own_files_are_downloaded(code):
+    listing, expected = LISTINGS[code]
+    http = FakeHttp(listing, xlsx(sheet()))
+    assert len(mflib.get_portfolios(code, "2026-11", http=http)) == len(expected)
+    assert http.asked[-len(expected) :] == expected
+
+
+@pytest.mark.parametrize("code", [c for c in AUTOMATIC if c != "SBI"])
+def test_a_month_missing_from_the_list(code):
+    with pytest.raises(mflib.PortfolioNotFoundError):
+        mflib.get_portfolios(code, "2009-01", http=FakeHttp(LISTINGS[code][0]))
+
+
+@pytest.mark.parametrize("code", AUTOMATIC)
+def test_an_answer_in_another_form_means_the_site_changed(code):
+    with pytest.raises(mflib.SourceChangedError):
+        mflib.get_portfolios(code, "2026-11", http=FakeHttp("<div>A new site</div>"))
+
+
+@pytest.mark.parametrize(
+    ("label", "expected"),
+    [("as on 30th November 2026", "2026-11"), ("November 2026", "2026-11"),
+     ("Report_Sept_30_2021.xls", "2021-09"), ("scheme details aug 2025", "2025-08"),
+     ("Dismay 2026", "None"), ("Risk-o-meter", "None")],
+)  # fmt: skip
+def test_months_in_labels(label, expected):
+    assert str(month_in(label)) == expected
 
 
 def test_sbi_from_search_to_holdings():

@@ -2,16 +2,14 @@
 
 from __future__ import annotations
 
-import html
 import re
 
-from mflib._cells import find_date
 from mflib._http import HttpClient
+from mflib.amcs._listing import links, month_in
 from mflib.amcs.base import Amc, Month
 from mflib.exceptions import SourceChangedError
 
 _SEARCH = "https://www.sbimf.com/ajaxcall/CMS/GetSchemePortfolioSheets"
-_LINK = re.compile(r'<a\s[^>]*?href="([^"]+)"[^>]*>(.*?)</a>', re.I | re.S)
 _ALL_SCHEMES = re.compile(r"all schemes? monthly", re.I)  # the site has used both
 
 
@@ -36,10 +34,9 @@ class Sbi(Amc):
                 "PSFrequency": "Monthly",
             },
         ).text
-        for href, label in _LINK.findall(answer):
-            day = find_date(label)
-            if _ALL_SCHEMES.match(label.strip()) and day and month.contains(day):
-                return [html.unescape(href)]
+        for label, href in links(answer):
+            if _ALL_SCHEMES.match(label) and month_in(label) == month:
+                return [href]
         if "no records found" in answer.lower():
             return []
         raise SourceChangedError(

@@ -79,8 +79,8 @@ SBI Mutual Fund · automatic · [page](https://www.sbimf.com/portfolios)
 portfolios = mflib.get_portfolios("SBI", "2026-11")
 ```
 
-One workbook with every scheme. November 2026: 117 schemes, 5,745 holdings. The site lists files back to about 2015; only
-May and November 2026 have been checked.
+One workbook with every scheme. November 2026: 117 schemes, 5,745 holdings. Months from January 2023 work. Older
+files are in the binary .xlsb format: open them in Excel, save as .xlsx and use `read_file`.
 
 ## ABSL
 
